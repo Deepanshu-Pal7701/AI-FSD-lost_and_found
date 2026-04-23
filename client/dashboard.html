@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Dashboard</h2>
+
+<button onclick="getData()">Get Data</button>
+
+<p id="result"></p>
+
+<script>
+async function getData() {
+  const token = localStorage.getItem("token");
+
+  const res = await fetch("http://localhost:5000/api/dashboard", {
+    headers: {
+      "Authorization": token
+    }
+  });
+
+  const data = await res.json();
+
+  document.getElementById("result").innerText = JSON.stringify(data);
+}
+</script>
+
+</body>
+</html>
